@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravel Calculator — Tons, Tonnes, Cubic Yards &amp; Bags | Gravel Tons Calculator</title>
+<meta name="description" content="Free gravel calculator for driveways, paths and patios. Work out US tons, tonnes, cubic yards, bulk bags and small bags, compare bulk vs bag costs, US and metric.">
+<link rel="canonical" href="https://graveltonscalculator.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gravel Calculator — Tons, Tonnes, Cubic Yards &amp; Bags | Gravel Tons Calculator">
+<meta property="og:description" content="Free gravel calculator for driveways, paths and patios. Work out US tons, tonnes, cubic yards, bulk bags and small bags, compare bulk vs bag costs, US and metric.">
+<meta property="og:url" content="https://graveltonscalculator.github.io/">
+<meta property="og:site_name" content="Gravel Tons Calculator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gravel Calculator — Tons, Tonnes, Cubic Yards &amp; Bags | Gravel Tons Calculator">
+<meta name="twitter:description" content="Free gravel calculator for driveways, paths and patios. Work out US tons, tonnes, cubic yards, bulk bags and small bags, compare bulk vs bag costs, US and metric.">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tons of gravel do I need for a driveway?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply length by width to get square feet, multiply by depth in feet (inches divided by 12) to get cubic feet, divide by 27 for cubic yards, then multiply by about 1.4 tons per cubic yard for crushed stone. A 20 ft by 10 ft driveway at 3 inches deep needs about 1.85 cubic yards, or roughly 2.6 US tons before any waste allowance. The calculator above does this for you and adds a compaction allowance."}}, {"@type": "Question", "name": "How much area does one ton of gravel cover?", "acceptedAnswer": {"@type": "Answer", "text": "At 2 inches deep, one US ton of typical gravel covers roughly 100 square feet. At 3 inches it covers about 65 to 70 square feet, and at 4 inches about 50 square feet. One metric tonne covers about 12 square metres at 50 mm deep. Exact coverage depends on the stone's density, so treat these as planning figures."}}, {"@type": "Question", "name": "What is the difference between a ton and a tonne of gravel?", "acceptedAnswer": {"@type": "Answer", "text": "A US (short) ton is 2,000 lb, about 907 kg. A metric tonne is 1,000 kg, about 2,205 lb. A tonne is roughly 10% heavier than a US ton, which matters when you compare a UK supplier quoting tonnes with a US supplier quoting tons. This calculator shows both so you can order in whichever unit your supplier uses."}}, {"@type": "Question", "name": "How deep should gravel be for a driveway, path or border?", "acceptedAnswer": {"@type": "Answer", "text": "As a guide: 40 to 50 mm (about 1.5 to 2 inches) for decorative borders, about 50 mm (2 inches) for garden paths and patios, and 50 to 75 mm (2 to 3 inches) for the top layer of a driveway over a compacted sub-base. Going much deeper than that usually wastes money and makes walking or driving feel loose."}}, {"@type": "Question", "name": "Should I order extra gravel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most people add 5 to 10% extra for compaction, spillage, uneven ground and settling. Gravel compacts noticeably after it is spread and driven or walked on, and running short usually means paying a second delivery fee for a small top-up. The calculator includes an editable waste and compaction allowance, set to 10% by default."}}, {"@type": "Question", "name": "Is it cheaper to buy gravel in bags or in bulk?", "acceptedAnswer": {"@type": "Answer", "text": "Bulk is almost always cheaper per ton once you need more than about a ton. Small 0.5 cubic foot bags are convenient for tiny jobs and topping up, and UK bulk bags of around 850 kg suit medium jobs without a loose delivery, but the per-ton price in bags is typically several times the loose bulk price. Use the cost comparison in the calculator with your local prices."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gravel Tons Calculator", "url": "https://graveltonscalculator.github.io/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free gravel calculator: tons, tonnes, cubic yards, bulk bags, small bags and cost for driveways, paths, patios and borders."}</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="index.html" aria-label="Gravel Tons Calculator home">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f08a3c" d="M3 19 9 7l3.5 6L15 9l6 10Z"/><circle cx="18.5" cy="5" r="2.2" fill="#e9e3d8"/></svg>
+Gravel<span>Tons</span>Calculator</a>
+<nav aria-label="Main"><a href="index.html">Calculator</a><a href="how-many-tons-of-gravel.html">Tons Guide</a><a href="gravel-cost.html">Cost</a><a href="how-deep-should-gravel-be.html">Depth</a><a href="gravel-coverage-chart.html">Coverage Chart</a><a href="gravel-for-driveway.html">Driveway</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+<h1>Gravel calculator: <span class="hl">tons, tonnes &amp; bags</span>, sorted</h1>
+<p class="lede">How much gravel do you need? Enter your areas and depth and get US tons, tonnes, cubic yards, UK bulk bags and US small bags — with a bulk-versus-bags cost comparison. Free, no sign-up, US and metric.</p>
+<div class="quick"><span>Multiple areas & circles</span><span>US + metric</span><span>Bulk vs bags cost</span><span>Depth presets by use</span></div>
+</div></section>
+<main><div class="wrap">
+
+<section class="card" aria-label="Gravel calculator">
+<div class="calc-head"><h2>Gravel calculator</h2>
+<div class="toggle" role="group" aria-label="Units">
+<button type="button" id="unit-us" aria-pressed="true">US (ft / in)</button>
+<button type="button" id="unit-metric" aria-pressed="false">Metric (m / mm)</button>
+</div></div>
+<p class="muted">Enter each area, pick a depth, and get the answer in US tons, tonnes, cubic yards, UK bulk bags and US small bags — plus a bulk-versus-bags cost comparison. A sample driveway is filled in so you can see how it works.</p>
+<noscript><p class="callout">The calculator needs JavaScript to run. The guides below still work without it, and they explain the formula so you can work it out by hand.</p></noscript>
+<p><strong>Depth presets by use</strong> <span class="muted">(sets the depth of every area — you can still edit each one)</span></p>
+<div class="presets">
+<button type="button" data-preset="border">Decorative border · 1.5 in / 40 mm</button>
+<button type="button" data-preset="path">Garden path · 2 in / 50 mm</button>
+<button type="button" data-preset="patio">Patio · 2 in / 50 mm</button>
+<button type="button" data-preset="driveway" class="active">Driveway · 3 in / 75 mm</button>
+</div>
+<div id="areas"></div>
+<p><button type="button" class="btn ghost" id="add-area">+ Add another area</button></p>
+<div class="grid">
+<div class="field"><label for="gravel-type">Gravel type</label>
+<select id="gravel-type">
+<option value="crushed" selected>Crushed stone / crusher run (~2,800 lb/cu yd)</option>
+<option value="pea">Pea gravel (~2,700 lb/cu yd)</option>
+<option value="river">River rock (~2,700 lb/cu yd)</option>
+<option value="dg">Decomposed granite (~2,600 lb/cu yd)</option>
+<option value="custom">Custom density…</option>
+</select></div>
+<div class="field"><label for="density" id="density-label">Density (lb per cubic yard)</label>
+<input id="density" type="number" min="0" step="any" inputmode="decimal" value="2800">
+<span class="hint">Typical estimate — your supplier's figure wins.</span></div>
+<div class="field"><label for="waste">Waste &amp; compaction allowance (%)</label>
+<input id="waste" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
+</div>
+<h3>Cost estimate <span class="muted">(example prices — edit them to match your supplier)</span></h3>
+<div class="grid">
+<div class="field"><label for="currency">Currency</label>
+<select id="currency"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></div>
+<div class="field"><label for="price-ton">Price per US ton, loose</label>
+<input id="price-ton" type="number" min="0" step="any" inputmode="decimal" value="45"></div>
+<div class="field"><label for="price-bulk">Price per bulk bag (850 kg)</label>
+<input id="price-bulk" type="number" min="0" step="any" inputmode="decimal" value="55"></div>
+<div class="field"><label for="price-small">Price per small bag (0.5 cu ft)</label>
+<input id="price-small" type="number" min="0" step="any" inputmode="decimal" value="5"></div>
+</div>
+<div class="results" aria-live="polite">
+<h3>Your estimate</h3>
+<div class="res-grid">
+<div class="res"><div class="k">Total area</div><div class="v" id="r-area">–</div><div class="s" id="r-area-s"></div></div>
+<div class="res"><div class="k">Volume to order</div><div class="v" id="r-vol">–</div><div class="s" id="r-vol-s"></div></div>
+<div class="res"><div class="k">Weight (US)</div><div class="v" id="r-tons">–</div><div class="s" id="r-tons-s"></div></div>
+<div class="res"><div class="k">Weight (metric)</div><div class="v" id="r-tonnes">–</div><div class="s" id="r-tonnes-s"></div></div>
+<div class="res"><div class="k">UK bulk bags</div><div class="v" id="r-bulk">–</div><div class="s" id="r-bulk-s"></div></div>
+<div class="res"><div class="k">US small bags</div><div class="v" id="r-small">–</div><div class="s" id="r-small-s"></div></div>
+<div class="res"><div class="k">Cost, loose bulk</div><div class="v" id="r-cost-bulk">–</div><div class="s" id="r-cost-bulk-s"></div></div>
+<div class="res"><div class="k">Cost, in bags</div><div class="v" id="r-cost-bags">–</div><div class="s" id="r-cost-bags-s"></div></div>
+</div>
+<p class="note">Includes your waste/compaction allowance. Bag counts are rounded up. Prices are your editable examples, not live quotes, and exclude delivery. Density is a typical estimate — confirm with your supplier before ordering.</p>
+<p style="margin-top:14px"><button type="button" class="btn copper" id="copy-btn">Copy summary</button>
+<button type="button" class="btn ghost" id="print-btn">Print</button></p>
+</div>
+</section>
+
+<section class="card prose">
+<h2>How much gravel do you actually need?</h2>
+<p>Almost every gravel mistake comes down to one of two things: ordering by weight when you measured by volume, or forgetting that gravel compacts. Suppliers in the US usually sell loose gravel by the US ton or the cubic yard, UK suppliers by the metric tonne or the bulk bag, and DIY stores by the small bag — yet the hole you are filling is a volume. This calculator bridges that gap: you describe the area and depth, and it converts the volume into every unit you might be quoted, so you can compare a loose load, a pallet of bulk bags and a stack of small bags on equal terms.</p>
+<p>It also handles the shapes real gardens come in. A driveway plus a turning circle, a path plus two borders, a patio with a round fire-pit area — add as many rectangular or circular areas as you like, give each its own depth, and the totals add up automatically. Switch between US feet and inches and metric metres and millimetres at any point; your numbers are converted, not cleared.</p>
+
+<h2>The gravel formula, step by step</h2>
+<div class="formula">
+<p>Area (sq ft) = length (ft) × width (ft) &nbsp;·&nbsp; Circle area = π × (diameter ÷ 2)²</p>
+<p>Volume (cu ft) = area × (depth in inches ÷ 12)</p>
+<p>Cubic yards = cubic feet ÷ 27 &nbsp;·&nbsp; US tons ≈ cubic yards × 1.35–1.4</p>
+<p>Metric: volume (m³) = area (m²) × depth (m) &nbsp;·&nbsp; tonnes ≈ m³ × 1.6</p>
+</div>
+<p><strong>Worked example.</strong> Take a driveway 20 ft long and 10 ft wide, topped with 3 inches of crushed stone. The area is 200 square feet. Three inches is a quarter of a foot, so the volume is 200 × 0.25 = 50 cubic feet, which is 50 ÷ 27 ≈ 1.85 cubic yards. Crushed stone weighs roughly 2,800 lb per cubic yard, so that is about 5,185 lb, or 2.59 US tons (2.35 tonnes). Add a 10% allowance for compaction and spillage and you should order about 2.85 US tons — call it 3 tons loose, 4 UK bulk bags of 850 kg, or a frankly impractical 110 small bags. That last number is exactly why the bag-versus-bulk comparison matters: the same driveway that costs roughly $130 in loose stone at $45 a ton would cost over $500 in small bags at $5 each, before you have lifted a single one.</p>
+<p>The metric version of the same job: a 6 m by 3 m drive at 75 mm deep is 18 m² × 0.075 m = 1.35 m³. At roughly 1.6 tonnes per cubic metre that is about 2.2 tonnes, or around 2.4 tonnes with a 10% allowance — three 850 kg bulk bags would cover it with a little to spare.</p>
+
+<h2>Choosing the right depth</h2>
+<p>Depth is where money is saved or wasted, because every extra inch multiplies across the whole area. For decorative borders and around plants, 40–50 mm (about 1.5–2 inches) is plenty: enough to suppress weeds over a membrane and look finished, without burying plant stems. Garden paths and patios sit happily at about 50 mm (2 inches) over a firm, compacted base — deeper than that and walking feels like wading. A driveway top layer of 50–75 mm (2–3 inches) of angular stone over a compacted sub-base gives a surface that locks together under tyres; the sub-base underneath, often 100–150 mm of larger crushed stone, does the structural work. Our <a href="how-deep-should-gravel-be.html">depth guide</a> covers each use in detail, including drainage trenches and what happens if you go too deep.</p>
+
+<h2>Density: why a ton is not always a ton</h2>
+<p>Gravel is sold by weight but used by volume, and the bridge between the two — density — varies. Pea gravel and river rock are rounded stones with air gaps between them, typically around 2,700 lb per cubic yard (about 1.60 tonnes per m³). Angular crushed stone packs tighter, around 2,800 lb per cubic yard (1.66 t/m³). Decomposed granite is lighter still at roughly 2,600 lb per cubic yard. Wet stone weighs more than dry stone, and a supplier's "ton" in the US is 2,000 lb while a UK "tonne" is 1,000 kg — about 10% more. The calculator lets you pick a gravel type or enter your supplier's own density figure, and it always shows both tons and tonnes so nothing gets lost in translation. For the full conversion tables, see <a href="how-many-tons-of-gravel.html">how many tons of gravel do I need?</a></p>
+
+<h2>Common mistakes that cost money</h2>
+<ul>
+<li><strong>Measuring once, roughly.</strong> A driveway guessed at "about 20 by 10" that is really 24 by 11 needs a third more stone. Measure the longest and widest points, and split L-shapes into rectangles.</li>
+<li><strong>Forgetting compaction.</strong> Loose gravel settles and locks down, especially under cars. A 5–10% allowance is normal; skipping it is the usual reason for an expensive second delivery.</li>
+<li><strong>Mixing up tons and tonnes.</strong> Ordering "3 tons" from a supplier who means tonnes gets you 10% more than you planned — or 10% less the other way round.</li>
+<li><strong>Buying bags for a bulk-sized job.</strong> Small bags make sense under about half a ton. Beyond that, loose delivery or bulk bags are dramatically cheaper per ton — compare with our <a href="gravel-cost.html">gravel cost guide</a>.</li>
+<li><strong>Ignoring the sub-base.</strong> A thin decorative layer over soft soil will sink and rut no matter how much top stone you add. Driveways need a proper compacted base first; see <a href="gravel-for-driveway.html">gravel for a driveway</a>.</li>
+<li><strong>Going too deep to "be safe".</strong> Extra depth on paths and borders wastes money and feels unstable underfoot. Spend the savings on the right stone size instead.</li>
+</ul>
+
+<h2>Buying tips</h2>
+<p>Get quotes in the same unit before comparing — convert everything to a price per ton or per tonne delivered, including the delivery fee, which can exceed the stone cost on small loads. Ask whether bulk bags are a true 850 kg or a smaller "approx. 800 kg" bag, and whether the weight is quoted wet or dry. If you have a pickup truck or trailer, self-collection of loose stone is often the cheapest option of all for one or two tons. And keep a little leftover stone: topping up ruts and thin spots in the first year is normal, and matching the same batch keeps the colour consistent. The <a href="gravel-coverage-chart.html">coverage chart</a> is handy for a quick sanity check of any quote you receive.</p>
+</section>
+<section class="card prose"><h2>Frequently asked questions</h2><div class="faq"><details><summary>How many tons of gravel do I need for a driveway?</summary><p>Multiply length by width to get square feet, multiply by depth in feet (inches divided by 12) to get cubic feet, divide by 27 for cubic yards, then multiply by about 1.4 tons per cubic yard for crushed stone. A 20 ft by 10 ft driveway at 3 inches deep needs about 1.85 cubic yards, or roughly 2.6 US tons before any waste allowance. The calculator above does this for you and adds a compaction allowance.</p></details><details><summary>How much area does one ton of gravel cover?</summary><p>At 2 inches deep, one US ton of typical gravel covers roughly 100 square feet. At 3 inches it covers about 65 to 70 square feet, and at 4 inches about 50 square feet. One metric tonne covers about 12 square metres at 50 mm deep. Exact coverage depends on the stone's density, so treat these as planning figures.</p></details><details><summary>What is the difference between a ton and a tonne of gravel?</summary><p>A US (short) ton is 2,000 lb, about 907 kg. A metric tonne is 1,000 kg, about 2,205 lb. A tonne is roughly 10% heavier than a US ton, which matters when you compare a UK supplier quoting tonnes with a US supplier quoting tons. This calculator shows both so you can order in whichever unit your supplier uses.</p></details><details><summary>How deep should gravel be for a driveway, path or border?</summary><p>As a guide: 40 to 50 mm (about 1.5 to 2 inches) for decorative borders, about 50 mm (2 inches) for garden paths and patios, and 50 to 75 mm (2 to 3 inches) for the top layer of a driveway over a compacted sub-base. Going much deeper than that usually wastes money and makes walking or driving feel loose.</p></details><details><summary>Should I order extra gravel?</summary><p>Yes. Most people add 5 to 10% extra for compaction, spillage, uneven ground and settling. Gravel compacts noticeably after it is spread and driven or walked on, and running short usually means paying a second delivery fee for a small top-up. The calculator includes an editable waste and compaction allowance, set to 10% by default.</p></details><details><summary>Is it cheaper to buy gravel in bags or in bulk?</summary><p>Bulk is almost always cheaper per ton once you need more than about a ton. Small 0.5 cubic foot bags are convenient for tiny jobs and topping up, and UK bulk bags of around 850 kg suit medium jobs without a loose delivery, but the per-ton price in bags is typically several times the loose bulk price. Use the cost comparison in the calculator with your local prices.</p></details></div><h2>More gravel guides</h2><div class="guides"><a class="guide-card" href="how-many-tons-of-gravel.html"><strong>How Many Tons of Gravel Do I Need?</strong><span>Tons, tonnes and cubic yards explained, with density by gravel type.</span></a><a class="guide-card" href="gravel-cost.html"><strong>Gravel Cost Guide</strong><span>Cost per ton, per cubic yard and per bag — and when bulk beats bags.</span></a><a class="guide-card" href="how-deep-should-gravel-be.html"><strong>How Deep Should Gravel Be?</strong><span>The right depth for driveways, paths, patios, borders and drainage.</span></a><a class="guide-card" href="gravel-coverage-chart.html"><strong>Gravel Coverage Chart</strong><span>How much area a ton, a bulk bag and a small bag cover at each depth.</span></a><a class="guide-card" href="gravel-for-driveway.html"><strong>Gravel for a Driveway</strong><span>Layers, stone size and a full worked driveway example.</span></a></div></section><script>
+/*CALC-START*/
+function computeGravel(o){
+  function num(x){ x=parseFloat(x); return (isFinite(x)&&x>0)?x:0; }
+  var areaSqFt=0, volCuFt=0;
+  (o.areas||[]).forEach(function(a){
+    var ar=0;
+    if(a.shape==='circle'){ var r=num(a.diameterFt)/2; ar=Math.PI*r*r; }
+    else { ar=num(a.lengthFt)*num(a.widthFt); }
+    areaSqFt+=ar;
+    volCuFt+=ar*(num(a.depthIn)/12);
+  });
+  var waste=num(o.wastePct);
+  var orderCuFt=volCuFt*(1+waste/100);
+  var orderCuYd=orderCuFt/27;
+  var density=num(o.densityLbPerCuYd);
+  var weightLb=orderCuYd*density;
+  var weightKg=weightLb*0.45359237;
+  return {
+    areaSqFt:areaSqFt, areaSqM:areaSqFt*0.09290304,
+    volCuFt:volCuFt, orderCuFt:orderCuFt, orderCuYd:orderCuYd,
+    orderCuM:orderCuFt*0.0283168466,
+    weightLb:weightLb, weightKg:weightKg,
+    usTons:weightLb/2000, tonnes:weightKg/1000,
+    bulkBags:weightKg>0?Math.ceil(weightKg/850-1e-9):0,
+    smallBags:orderCuFt>0?Math.ceil(orderCuFt/0.5-1e-9):0,
+    costBulkTons:(weightLb/2000)*num(o.pricePerTon),
+    costBulkBags:(weightKg>0?Math.ceil(weightKg/850-1e-9):0)*num(o.pricePerBulkBag),
+    costSmallBags:(orderCuFt>0?Math.ceil(orderCuFt/0.5-1e-9):0)*num(o.pricePerSmallBag)
+  };
+}
+/*CALC-END*/
+
+(function(){
+"use strict";
+var unit='us'; // 'us' | 'metric'
+var areasEl=document.getElementById('areas');
+var TYPES={pea:2700,crushed:2800,river:2700,dg:2600,custom:null};
+var PRESETS={border:{us:1.5,metric:40},path:{us:2,metric:50},patio:{us:2,metric:50},driveway:{us:3,metric:75}};
+function fmt(n,d){ if(!isFinite(n)||n<=0) return '0'; return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function money(n){ var c=document.getElementById('currency').value;
+  return c+fmt(Math.round(n),0); }
+function areaRow(n){
+  var div=document.createElement('div'); div.className='area';
+  div.innerHTML=
+   '<div class="area-head"><strong>Area <span class="area-num">'+n+'</span></strong>'+
+   '<button type="button" class="btn ghost small remove">Remove</button></div>'+
+   '<div class="grid">'+
+   '<div class="field"><label>Shape</label><select class="shape" aria-label="Area shape">'+
+     '<option value="rect">Rectangle</option><option value="circle">Circle</option></select></div>'+
+   '<div class="field rect-only"><label class="len-label">Length (ft)</label><input class="length" type="number" min="0" step="any" inputmode="decimal" value="20"></div>'+
+   '<div class="field rect-only"><label class="wid-label">Width (ft)</label><input class="width" type="number" min="0" step="any" inputmode="decimal" value="10"></div>'+
+   '<div class="field circle-only" hidden><label class="dia-label">Diameter (ft)</label><input class="diameter" type="number" min="0" step="any" inputmode="decimal" value="10"></div>'+
+   '<div class="field"><label class="dep-label">Depth (inches)</label><input class="depth" type="number" min="0" step="any" inputmode="decimal" value="3"></div>'+
+   '</div>';
+  div.querySelector('.shape').addEventListener('change',function(){
+    var c=this.value==='circle';
+    div.querySelectorAll('.rect-only').forEach(function(e){e.hidden=c;});
+    div.querySelector('.circle-only').hidden=!c; calc();
+  });
+  div.querySelector('.remove').addEventListener('click',function(){
+    if(areasEl.children.length>1){ div.remove(); renumber(); calc(); }
+  });
+  div.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',calc); });
+  return div;
+}
+function renumber(){ Array.prototype.forEach.call(areasEl.children,function(el,i){
+  el.querySelector('.area-num').textContent=i+1; }); }
+function readAreas(){
+  return Array.prototype.map.call(areasEl.children,function(el){
+    var L=parseFloat(el.querySelector('.length').value)||0;
+    var W=parseFloat(el.querySelector('.width').value)||0;
+    var D=parseFloat(el.querySelector('.diameter').value)||0;
+    var dep=parseFloat(el.querySelector('.depth').value)||0;
+    if(unit==='metric'){ L*=3.280839895; W*=3.280839895; D*=3.280839895; dep/=25.4; }
+    return {shape:el.querySelector('.shape').value,lengthFt:L,widthFt:W,diameterFt:D,depthIn:dep};
+  });
+}
+function densityLb(){
+  var v=parseFloat(document.getElementById('density').value)||0;
+  return unit==='metric' ? v*1.68555494 : v; // kg/m3 -> lb/cu yd
+}
+var lastSummary='';
+function calc(){
+  var r=computeGravel({areas:readAreas(),densityLbPerCuYd:densityLb(),
+    wastePct:parseFloat(document.getElementById('waste').value)||0,
+    pricePerTon:parseFloat(document.getElementById('price-ton').value)||0,
+    pricePerBulkBag:parseFloat(document.getElementById('price-bulk').value)||0,
+    pricePerSmallBag:parseFloat(document.getElementById('price-small').value)||0});
+  document.getElementById('r-area').textContent = unit==='metric'
+    ? fmt(r.areaSqM,1)+' m\u00B2' : fmt(r.areaSqFt,0)+' sq ft';
+  document.getElementById('r-area-s').textContent = unit==='metric'
+    ? fmt(r.areaSqFt,0)+' sq ft' : fmt(r.areaSqM,1)+' m\u00B2';
+  document.getElementById('r-vol').textContent=fmt(r.orderCuYd,2)+' cu yd';
+  document.getElementById('r-vol-s').textContent=fmt(r.orderCuFt,1)+' cu ft \u00B7 '+fmt(r.orderCuM,2)+' m\u00B3';
+  document.getElementById('r-tons').textContent=fmt(r.usTons,2)+' US tons';
+  document.getElementById('r-tons-s').textContent=fmt(r.weightLb,0)+' lb';
+  document.getElementById('r-tonnes').textContent=fmt(r.tonnes,2)+' tonnes';
+  document.getElementById('r-tonnes-s').textContent=fmt(r.weightKg,0)+' kg';
+  document.getElementById('r-bulk').textContent=fmt(r.bulkBags,0)+' bulk bags';
+  document.getElementById('r-bulk-s').textContent='UK bulk bags, approx. 850 kg each';
+  document.getElementById('r-small').textContent=fmt(r.smallBags,0)+' small bags';
+  document.getElementById('r-small-s').textContent='US bags, 0.5 cu ft each';
+  document.getElementById('r-cost-bulk').textContent=money(r.costBulkTons);
+  document.getElementById('r-cost-bulk-s').textContent='loose / by the ton (excl. delivery)';
+  document.getElementById('r-cost-bags').textContent=money(r.costBulkBags)+' / '+money(r.costSmallBags);
+  document.getElementById('r-cost-bags-s').textContent='in bulk bags / in small bags';
+  var waste=document.getElementById('waste').value||0;
+  lastSummary='Gravel estimate: '+fmt(r.areaSqFt,0)+' sq ft ('+fmt(r.areaSqM,1)+' m2), '+
+    fmt(r.orderCuYd,2)+' cubic yards ('+fmt(r.orderCuM,2)+' m3), '+
+    fmt(r.usTons,2)+' US tons / '+fmt(r.tonnes,2)+' tonnes, '+
+    r.bulkBags+' x 850kg bulk bags or '+r.smallBags+' x 0.5 cu ft small bags. '+
+    'Includes '+waste+'% waste/compaction allowance. Estimate only - density varies by supplier.';
+}
+function setUnit(u){
+  if(u===unit) return;
+  var toMetric=(u==='metric');
+  Array.prototype.forEach.call(areasEl.children,function(el){
+    ['.length','.width','.diameter'].forEach(function(s){
+      var i=el.querySelector(s), v=parseFloat(i.value);
+      if(isFinite(v)) i.value=toMetric? +(v*0.3048).toFixed(2) : +(v*3.280839895).toFixed(2);
+    });
+    var d=el.querySelector('.depth'), dv=parseFloat(d.value);
+    if(isFinite(dv)) d.value=toMetric? Math.round(dv*25.4) : +(dv/25.4).toFixed(2);
+    el.querySelector('.len-label').textContent=toMetric?'Length (m)':'Length (ft)';
+    el.querySelector('.wid-label').textContent=toMetric?'Width (m)':'Width (ft)';
+    el.querySelector('.dia-label').textContent=toMetric?'Diameter (m)':'Diameter (ft)';
+    el.querySelector('.dep-label').textContent=toMetric?'Depth (mm)':'Depth (inches)';
+  });
+  var dens=document.getElementById('density'), dv2=parseFloat(dens.value);
+  if(isFinite(dv2)) dens.value=toMetric? Math.round(dv2/1.68555494) : Math.round(dv2*1.68555494);
+  document.getElementById('density-label').textContent=
+    toMetric?'Density (kg per m\u00B3)':'Density (lb per cubic yard)';
+  unit=u;
+  document.getElementById('unit-us').setAttribute('aria-pressed',String(!toMetric));
+  document.getElementById('unit-metric').setAttribute('aria-pressed',String(toMetric));
+  calc();
+}
+document.getElementById('unit-us').addEventListener('click',function(){setUnit('us');});
+document.getElementById('unit-metric').addEventListener('click',function(){setUnit('metric');});
+document.getElementById('add-area').addEventListener('click',function(){
+  var row=areaRow(areasEl.children.length+1);
+  if(unit==='metric'){
+    row.querySelector('.length').value=6; row.querySelector('.width').value=3;
+    row.querySelector('.diameter').value=3; row.querySelector('.depth').value=75;
+    row.querySelector('.len-label').textContent='Length (m)';
+    row.querySelector('.wid-label').textContent='Width (m)';
+    row.querySelector('.dia-label').textContent='Diameter (m)';
+    row.querySelector('.dep-label').textContent='Depth (mm)';
+  }
+  areasEl.appendChild(row); renumber(); calc();
+});
+document.querySelectorAll('.presets button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.presets button').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');
+    var p=PRESETS[b.getAttribute('data-preset')];
+    Array.prototype.forEach.call(areasEl.children,function(el){
+      el.querySelector('.depth').value = unit==='metric'? p.metric : p.us;
+    });
+    calc();
+  });
+});
+document.getElementById('gravel-type').addEventListener('change',function(){
+  var d=TYPES[this.value];
+  if(d){ document.getElementById('density').value =
+    unit==='metric'? Math.round(d/1.68555494) : d; }
+  calc();
+});
+['density','waste','price-ton','price-bulk','price-small','currency'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',calc);
+  document.getElementById(id).addEventListener('change',calc);
+});
+document.getElementById('copy-btn').addEventListener('click',function(){
+  var btn=this;
+  function done(){ btn.textContent='Copied!'; setTimeout(function(){btn.textContent='Copy summary';},1800); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummary).then(done,function(){window.prompt('Copy your summary:',lastSummary);});
+  } else { window.prompt('Copy your summary:',lastSummary); }
+});
+document.getElementById('print-btn').addEventListener('click',function(){window.print();});
+areasEl.appendChild(areaRow(1));
+calc();
+})();
+</script>
+</div></main>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><h3>Gravel Tons Calculator</h3><p>Free gravel quantity calculator for driveways, paths, patios and borders — in US tons, tonnes, cubic yards, bulk bags and small bags.</p></div>
+<div><h3>Guides</h3><ul><li><a href="how-many-tons-of-gravel.html">How Many Tons of Gravel Do I Need?</a></li><li><a href="gravel-cost.html">Gravel Cost Guide</a></li><li><a href="how-deep-should-gravel-be.html">How Deep Should Gravel Be?</a></li><li><a href="gravel-coverage-chart.html">Gravel Coverage Chart</a></li><li><a href="gravel-for-driveway.html">Gravel for a Driveway</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="index.html">Gravel Calculator</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="privacy-policy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Use</a></li>
+<li><a href="disclaimer.html">Disclaimer</a></li>
+</ul></div>
+</div>
+<p class="foot-note">&copy; 2026 Gravel Tons Calculator. All quantities are estimates — gravel density varies by type, moisture and supplier, so confirm with your supplier before ordering. See our <a href="disclaimer.html">disclaimer</a>.</p>
+</div></footer>
+</body>
+</html>
