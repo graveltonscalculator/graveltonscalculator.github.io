@@ -87,9 +87,18 @@ Gravel<span>Tons</span>Calculator</a>
 <input id="price-bulk" type="number" min="0" step="any" inputmode="decimal" value="55"></div>
 <div class="field"><label for="price-small">Price per small bag (0.5 cu ft)</label>
 <input id="price-small" type="number" min="0" step="any" inputmode="decimal" value="5"></div>
+<div class="field"><label for="delivery">Loose delivery fee (optional)</label>
+<input id="delivery" type="number" min="0" step="any" inputmode="decimal" value="0">
+<span class="hint">Added to the loose-by-the-ton cost only.</span></div>
+<div class="field"><label for="bulk-bag-kg">Bulk bag size (kg)</label>
+<input id="bulk-bag-kg" type="number" min="0" step="any" inputmode="decimal" value="850"></div>
+<div class="field"><label for="small-bag-cuft">Small bag size (cu ft)</label>
+<input id="small-bag-cuft" type="number" min="0" step="any" inputmode="decimal" value="0.5"></div>
 </div>
 <div class="results" aria-live="polite">
 <h3>Your estimate</h3>
+<p class="buy-head" id="buy-head"></p>
+<p class="verdict" id="verdict"></p>
 <div class="res-grid">
 <div class="res"><div class="k">Total area</div><div class="v" id="r-area">–</div><div class="s" id="r-area-s"></div></div>
 <div class="res"><div class="k">Volume to order</div><div class="v" id="r-vol">–</div><div class="s" id="r-vol-s"></div></div>
@@ -100,10 +109,25 @@ Gravel<span>Tons</span>Calculator</a>
 <div class="res"><div class="k">Cost, loose bulk</div><div class="v" id="r-cost-bulk">–</div><div class="s" id="r-cost-bulk-s"></div></div>
 <div class="res"><div class="k">Cost, in bags</div><div class="v" id="r-cost-bags">–</div><div class="s" id="r-cost-bags-s"></div></div>
 </div>
-<p class="note">Includes your waste/compaction allowance. Bag counts are rounded up. Prices are your editable examples, not live quotes, and exclude delivery. Density is a typical estimate — confirm with your supplier before ordering.</p>
+<p class="note">Includes your waste/compaction allowance. Bag counts are rounded up. Prices are your editable examples, not live quotes; delivery is included only if you enter a delivery fee. Density is a typical estimate — confirm with your supplier before ordering.</p>
 <p style="margin-top:14px"><button type="button" class="btn copper" id="copy-btn">Copy summary</button>
 <button type="button" class="btn ghost" id="print-btn">Print</button></p>
 </div>
+</section>
+
+<section class="card prose">
+<h2>Common areas — tap to load</h2>
+<p class="muted">Typical jobs at crushed-stone density with a 10% compaction allowance. Tap a row to load that size into the calculator above, then adjust it to your exact measurements.</p>
+<div class="tablewrap"><table class="common-areas">
+<thead><tr><th>Job</th><th>Size</th><th>Depth</th><th>Order about</th></tr></thead>
+<tbody>
+<tr data-len="10" data-wid="4" data-depth="2"><td><button type="button" class="load-area">Garden path</button></td><td>10 × 4 ft</td><td>2 in</td><td>0.4 US tons</td></tr>
+<tr data-len="20" data-wid="4" data-depth="3"><td><button type="button" class="load-area">Long path</button></td><td>20 × 4 ft</td><td>3 in</td><td>1.1 US tons</td></tr>
+<tr data-len="10" data-wid="10" data-depth="2"><td><button type="button" class="load-area">Patio / pad</button></td><td>10 × 10 ft</td><td>2 in</td><td>1.0 US tons</td></tr>
+<tr data-len="20" data-wid="10" data-depth="3"><td><button type="button" class="load-area">Driveway</button></td><td>20 × 10 ft</td><td>3 in</td><td>2.9 US tons</td></tr>
+<tr data-len="30" data-wid="12" data-depth="3"><td><button type="button" class="load-area">Large driveway</button></td><td>30 × 12 ft</td><td>3 in</td><td>5.1 US tons</td></tr>
+<tr data-len="40" data-wid="10" data-depth="4"><td><button type="button" class="load-area">Driveway, deep base</button></td><td>40 × 10 ft</td><td>4 in</td><td>7.6 US tons</td></tr>
+</tbody></table></div>
 </section>
 
 <section class="card prose">
@@ -164,11 +188,11 @@ function computeGravel(o){
     orderCuM:orderCuFt*0.0283168466,
     weightLb:weightLb, weightKg:weightKg,
     usTons:weightLb/2000, tonnes:weightKg/1000,
-    bulkBags:weightKg>0?Math.ceil(weightKg/850-1e-9):0,
-    smallBags:orderCuFt>0?Math.ceil(orderCuFt/0.5-1e-9):0,
-    costBulkTons:(weightLb/2000)*num(o.pricePerTon),
-    costBulkBags:(weightKg>0?Math.ceil(weightKg/850-1e-9):0)*num(o.pricePerBulkBag),
-    costSmallBags:(orderCuFt>0?Math.ceil(orderCuFt/0.5-1e-9):0)*num(o.pricePerSmallBag)
+    bulkBags:weightKg>0?Math.ceil(weightKg/(num(o.bulkBagKg)||850)-1e-9):0,
+    smallBags:orderCuFt>0?Math.ceil(orderCuFt/(num(o.smallBagCuFt)||0.5)-1e-9):0,
+    costBulkTons:(weightLb/2000)*num(o.pricePerTon)+(weightLb>0?num(o.deliveryFee):0),
+    costBulkBags:(weightKg>0?Math.ceil(weightKg/(num(o.bulkBagKg)||850)-1e-9):0)*num(o.pricePerBulkBag),
+    costSmallBags:(orderCuFt>0?Math.ceil(orderCuFt/(num(o.smallBagCuFt)||0.5)-1e-9):0)*num(o.pricePerSmallBag)
   };
 }
 /*CALC-END*/
@@ -228,7 +252,10 @@ function calc(){
     wastePct:parseFloat(document.getElementById('waste').value)||0,
     pricePerTon:parseFloat(document.getElementById('price-ton').value)||0,
     pricePerBulkBag:parseFloat(document.getElementById('price-bulk').value)||0,
-    pricePerSmallBag:parseFloat(document.getElementById('price-small').value)||0});
+    pricePerSmallBag:parseFloat(document.getElementById('price-small').value)||0,
+    deliveryFee:parseFloat(document.getElementById('delivery').value)||0,
+    bulkBagKg:parseFloat(document.getElementById('bulk-bag-kg').value)||850,
+    smallBagCuFt:parseFloat(document.getElementById('small-bag-cuft').value)||0.5});
   document.getElementById('r-area').textContent = unit==='metric'
     ? fmt(r.areaSqM,1)+' m\u00B2' : fmt(r.areaSqFt,0)+' sq ft';
   document.getElementById('r-area-s').textContent = unit==='metric'
@@ -240,18 +267,27 @@ function calc(){
   document.getElementById('r-tonnes').textContent=fmt(r.tonnes,2)+' tonnes';
   document.getElementById('r-tonnes-s').textContent=fmt(r.weightKg,0)+' kg';
   document.getElementById('r-bulk').textContent=fmt(r.bulkBags,0)+' bulk bags';
-  document.getElementById('r-bulk-s').textContent='UK bulk bags, approx. 850 kg each';
+  document.getElementById('r-bulk-s').textContent='bulk bags, approx. '+(document.getElementById('bulk-bag-kg').value||850)+' kg each';
   document.getElementById('r-small').textContent=fmt(r.smallBags,0)+' small bags';
-  document.getElementById('r-small-s').textContent='US bags, 0.5 cu ft each';
+  document.getElementById('r-small-s').textContent='small bags, '+(document.getElementById('small-bag-cuft').value||0.5)+' cu ft each';
   document.getElementById('r-cost-bulk').textContent=money(r.costBulkTons);
-  document.getElementById('r-cost-bulk-s').textContent='loose / by the ton (excl. delivery)';
+  document.getElementById('r-cost-bulk-s').textContent=(parseFloat(document.getElementById('delivery').value)>0)?'loose / by the ton (incl. delivery fee)':'loose / by the ton (excl. delivery)';
   document.getElementById('r-cost-bags').textContent=money(r.costBulkBags)+' / '+money(r.costSmallBags);
   document.getElementById('r-cost-bags-s').textContent='in bulk bags / in small bags';
+  var orderTons=r.usTons>0?Math.ceil(r.usTons*2-1e-9)/2:0;
+  var orderTonnes=r.tonnes>0?Math.ceil(r.tonnes*2-1e-9)/2:0;
+  document.getElementById('buy-head').textContent=r.usTons>0?
+    'Buy this: order about '+fmt(orderTons,1)+' US tons ('+fmt(orderTonnes,1)+' tonnes) loose \u2014 or '+r.bulkBags+' bulk bags / '+r.smallBags+' small bags.':'';
+  var opts=[['Loose by the ton',r.costBulkTons],['Bulk bags',r.costBulkBags],['Small bags',r.costSmallBags]].filter(function(x){return x[1]>0;});
+  if(opts.length>1){
+    opts.sort(function(a,b){return a[1]-b[1];});
+    document.getElementById('verdict').textContent='Cheapest with your prices: '+opts[0][0]+' at '+money(opts[0][1])+' (next: '+opts[1][0]+' '+money(opts[1][1])+').';
+  } else { document.getElementById('verdict').textContent=''; }
   var waste=document.getElementById('waste').value||0;
   lastSummary='Gravel estimate: '+fmt(r.areaSqFt,0)+' sq ft ('+fmt(r.areaSqM,1)+' m2), '+
     fmt(r.orderCuYd,2)+' cubic yards ('+fmt(r.orderCuM,2)+' m3), '+
     fmt(r.usTons,2)+' US tons / '+fmt(r.tonnes,2)+' tonnes, '+
-    r.bulkBags+' x 850kg bulk bags or '+r.smallBags+' x 0.5 cu ft small bags. '+
+    r.bulkBags+' bulk bags or '+r.smallBags+' small bags. '+
     'Includes '+waste+'% waste/compaction allowance. Estimate only - density varies by supplier.';
 }
 function setUnit(u){
@@ -309,7 +345,7 @@ document.getElementById('gravel-type').addEventListener('change',function(){
     unit==='metric'? Math.round(d/1.68555494) : d; }
   calc();
 });
-['density','waste','price-ton','price-bulk','price-small','currency'].forEach(function(id){
+['density','waste','price-ton','price-bulk','price-small','currency','delivery','bulk-bag-kg','small-bag-cuft'].forEach(function(id){
   document.getElementById(id).addEventListener('input',calc);
   document.getElementById(id).addEventListener('change',calc);
 });
@@ -321,6 +357,29 @@ document.getElementById('copy-btn').addEventListener('click',function(){
   } else { window.prompt('Copy your summary:',lastSummary); }
 });
 document.getElementById('print-btn').addEventListener('click',function(){window.print();});
+document.querySelectorAll('.common-areas tbody tr').forEach(function(tr){
+  tr.addEventListener('click',function(){
+    var L=parseFloat(tr.getAttribute('data-len')),W=parseFloat(tr.getAttribute('data-wid')),D=parseFloat(tr.getAttribute('data-depth'));
+    areasEl.innerHTML='';
+    var row=areaRow(1);
+    if(unit==='metric'){
+      row.querySelector('.length').value=+(L*0.3048).toFixed(2);
+      row.querySelector('.width').value=+(W*0.3048).toFixed(2);
+      row.querySelector('.diameter').value=3;
+      row.querySelector('.depth').value=Math.round(D*25.4);
+      row.querySelector('.len-label').textContent='Length (m)';
+      row.querySelector('.wid-label').textContent='Width (m)';
+      row.querySelector('.dia-label').textContent='Diameter (m)';
+      row.querySelector('.dep-label').textContent='Depth (mm)';
+    } else {
+      row.querySelector('.length').value=L;
+      row.querySelector('.width').value=W;
+      row.querySelector('.depth').value=D;
+    }
+    areasEl.appendChild(row); renumber(); calc();
+    document.querySelector('.calc-head').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
 areasEl.appendChild(areaRow(1));
 calc();
 })();
