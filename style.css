@@ -114,3 +114,6 @@ footer ul{list-style:none;padding:0} footer li{margin-bottom:6px}
 .common-areas tbody tr{cursor:pointer}
 .common-areas tbody tr:hover{background:var(--copper-soft)}
 .load-area{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--copper-d);cursor:pointer;text-align:left}
+
+.sister-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding:16px 0 4px;font-size:.92rem}
+.sister-links span{color:#fff;font-weight:700}
